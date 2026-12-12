@@ -11,7 +11,9 @@ set(TOKENIZERS_CPP_MSVC_RUNTIME_LIBRARY "" CACHE STRING "MSVC runtime library se
 
 # update to contain more rust flags
 set(TOKENIZERS_CPP_RUST_FLAGS "")
-set(TOKENIZERS_CPP_CARGO_TARGET "")
+# cargo builds for CARGO_BUILD_TARGET when that is set, and then writes the
+# library to a subdirectory named after the target
+set(TOKENIZERS_CPP_CARGO_TARGET "$ENV{CARGO_BUILD_TARGET}")
 
 if(TOOLCHAIN_DIR AND NOT TOOLCHAIN_DIR MATCHES "/$")
   set(TOOLCHAIN_DIR "${TOOLCHAIN_DIR}/")
